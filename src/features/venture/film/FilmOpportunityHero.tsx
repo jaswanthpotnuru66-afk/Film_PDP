@@ -225,7 +225,6 @@ export const FilmOpportunityHero: React.FC<FilmOpportunityHeroProps> = ({
               type="button"
               onClick={onJumpToTicket}
               className="nv-pdp-blue-btn"
-              style={{ width: 'auto', padding: '10px 20px' }}
             >
               <span>Explore Investment Options →</span>
             </button>

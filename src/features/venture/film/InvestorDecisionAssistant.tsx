@@ -124,7 +124,6 @@ export const InvestorDecisionAssistant: React.FC<InvestorDecisionAssistantProps>
                   type="button"
                   onClick={() => onOpenChat(venture.connection_id!)}
                   className="nv-pdp-secondary-btn"
-                  style={{ width: 'auto' }}
                 >
                   <span>Open Direct Chat</span>
                 </button>
@@ -134,7 +133,6 @@ export const InvestorDecisionAssistant: React.FC<InvestorDecisionAssistantProps>
                 type="button"
                 onClick={() => onOpenAppointmentModal(`Review ${activeCapLabel} participation: ${clarificationItems[questionIdx]?.short || 'terms & safeguards'}`)}
                 className="nv-pdp-secondary-btn"
-                style={{ width: 'auto' }}
               >
                 <span>Book 15-Min Call</span>
               </button>

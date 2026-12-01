@@ -103,26 +103,19 @@ export default function App() {
       />
 
       {submittedEnquiry && (
-        <div
-          role="status"
-          style={{
-            position: 'fixed',
-            bottom: '24px',
-            right: '24px',
-            zIndex: 1300,
-            maxWidth: '420px',
-            backgroundColor: '#0f172a',
-            color: '#f8fafc',
-            padding: '14px 18px',
-            borderRadius: '14px',
-            boxShadow: 'var(--shadow-xl)',
-            border: '1px solid rgba(255,255,255,0.14)',
-            fontSize: '13px',
-            lineHeight: 1.45,
-          }}
-        >
-          <div style={{ fontWeight: 700, color: '#4ade80', marginBottom: '4px' }}>
-            ✓ Clarification Enquiry Recorded
+        <div role="status" className="nv-enquiry-toast">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span style={{ fontWeight: 700, color: '#4ade80' }}>
+              ✓ Clarification Enquiry Recorded
+            </span>
+            <button
+              type="button"
+              onClick={() => setSubmittedEnquiry(null)}
+              aria-label="Dismiss notification"
+              style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '14px', lineHeight: 1, padding: '2px 4px' }}
+            >
+              ✕
+            </button>
           </div>
           <div style={{ opacity: 0.9 }}>{submittedEnquiry}</div>
         </div>
@@ -169,32 +162,14 @@ export default function App() {
 
       {appointmentModalOpen && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
-            backdropFilter: 'blur(6px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1200,
-            padding: '20px',
-          }}
+          className="nv-modal-backdrop"
           onClick={() => setAppointmentModalOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="film-appointment-title"
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '20px',
-              maxWidth: '460px',
-              width: '100%',
-              padding: '26px',
-              border: '1px solid rgba(15, 23, 42, 0.1)',
-              boxShadow: 'var(--shadow-xl)',
-            }}
+            className="nv-modal-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -256,16 +231,15 @@ export default function App() {
                     }}
                   />
                 </div>
-                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+                <div className="nv-modal-actions">
                   <button
                     type="button"
                     onClick={() => setAppointmentModalOpen(false)}
                     className="nv-pdp-secondary-btn"
-                    style={{ width: 'auto' }}
                   >
                     Cancel
                   </button>
-                  <button type="submit" className="nv-pdp-blue-btn" style={{ width: 'auto' }}>
+                  <button type="submit" className="nv-pdp-blue-btn">
                     Send Call Request
                   </button>
                 </div>

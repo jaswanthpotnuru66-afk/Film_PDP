@@ -6,16 +6,29 @@
 .nv-film-story-page {
   background-color: var(--bg-primary, #f5f5f7);
   min-height: 100vh;
-  padding-bottom: 104px;
+  padding-bottom: 56px;
   color: var(--text-main, #0f172a);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  overflow-x: clip;
 }
 
 .nv-film-wrap {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+.nv-wt-stage > *,
+.nv-funding-split > *,
+.nv-spend-split > *,
+.nv-rev-stage > *,
+.nv-outcome-split > *,
+.nv-prod-header-split > *,
+.nv-readiness-layout > *,
+.nv-ev-risk-grid > *,
+.nv-action-split > * {
+  min-width: 0;
 }
 
 /* Sticky 5-Chapter Navigation */
@@ -124,7 +137,7 @@
 }
 
 .nv-wt-title {
-  font-size: 21px;
+  font-size: clamp(18px, 2.3vw, 22px);
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 6px 0;
@@ -467,6 +480,11 @@
   align-items: center;
 }
 
+.nv-hero-cta-row .nv-pdp-blue-btn {
+  width: auto;
+  padding: 10px 20px;
+}
+
 .nv-ghost-dark-btn {
   padding: 10px 16px;
   border-radius: 980px;
@@ -676,10 +694,17 @@
 .nv-spend-top {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-main, #0f172a);
   margin-bottom: 5px;
+}
+
+.nv-spend-top span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nv-spend-track {
@@ -878,6 +903,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 4px;
 }
@@ -992,7 +1018,7 @@
 .nv-prod-identity {
   display: flex;
   gap: 16px;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .nv-prod-photo {
@@ -1033,8 +1059,9 @@
   color: var(--text-main, #0f172a);
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.09);
-  border-radius: 980px;
-  padding: 3px 10px;
+  border-radius: 10px;
+  padding: 5px 11px;
+  line-height: 1.4;
 }
 
 .nv-poster-grid {
@@ -1171,8 +1198,71 @@
   margin-bottom: 10px;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 1024px) {
+.nv-z4-cta-row .nv-pdp-blue-btn {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 210px;
+}
+
+.nv-z4-cta-row .nv-pdp-secondary-btn {
+  width: auto;
+}
+
+/* Toast & Modal */
+.nv-enquiry-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1300;
+  max-width: 420px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.nv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.nv-modal-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  max-width: 460px;
+  width: 100%;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 26px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: var(--shadow-xl);
+}
+
+.nv-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.nv-modal-actions .nv-pdp-secondary-btn,
+.nv-modal-actions .nv-pdp-blue-btn {
+  width: auto;
+}
+
+/* Responsive Breakpoints: Compact PC / Laptop (<= 1180px) */
+@media (max-width: 1180px) {
   .nv-pdp-top-bar-inner {
     flex-wrap: wrap;
   }
@@ -1180,9 +1270,23 @@
     order: 3;
     flex-basis: 100%;
     max-width: none;
-    flex-wrap: wrap;
     padding-top: 6px;
     border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+}
+
+/* Responsive Breakpoints: Tablet (<= 1024px & <= 960px) */
+@media (max-width: 1024px) {
+  .nv-film-wrap {
+    padding: 0 20px;
+  }
+  .nv-fb-seg {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    padding: 6px 10px;
+    line-height: 1.25;
+    text-align: center;
   }
 }
 
@@ -1200,7 +1304,26 @@
     grid-template-columns: 1fr;
   }
 
+  .nv-wt-controls {
+    align-items: flex-start;
+  }
+
+  .nv-cine-hero {
+    min-height: 460px;
+    padding: 36px 0 32px;
+  }
+
+  .nv-spend-spotlight img {
+    height: 240px;
+  }
+
   .nv-rev-hub-center { order: -1; }
+  .nv-rev-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
   .nv-ticket-pills,
   .nv-tk-outputs,
   .nv-ms-rail {
@@ -1208,7 +1331,14 @@
   }
 }
 
+@media (max-width: 920px) {
+  .nv-conduit-desktop { display: none; }
+  .nv-conduit-mobile { display: flex; }
+}
+
+/* Responsive Breakpoints: Mobile (<= 720px & <= 560px) */
 @media (max-width: 720px) {
+  .nv-film-story-page { padding-bottom: 40px; }
   .nv-film-wrap { padding: 0 14px; }
   .nv-pdp-top-bar-inner {
     flex-wrap: wrap;
@@ -1219,16 +1349,19 @@
     order: 3;
     flex-basis: 100%;
     max-width: none;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     gap: 4px;
     padding-top: 6px;
     border-top: 1px solid rgba(15, 23, 42, 0.06);
   }
   .nv-chap-pill {
-    padding: 4px 7.5px;
-    font-size: 11px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    flex-shrink: 0;
   }
-  .nv-cine-hero { padding: 26px 0 24px; min-height: 460px; }
+  .nv-cine-hero { padding: 26px 0 24px; min-height: auto; }
   .nv-cine-scrim {
     background: linear-gradient(
       180deg,
@@ -1237,7 +1370,6 @@
       rgba(11, 18, 32, 0.94) 100%
     );
   }
-  .nv-cine-figures { padding: 11px 12px; gap: 8px; }
   .nv-cine-media-dock {
     align-self: stretch;
     border-radius: 14px;
@@ -1247,13 +1379,12 @@
   .nv-story-band { padding: 28px 0; }
   .nv-back-label,
   .nv-hide-xs { display: none; }
-  .nv-hero-fig + .nv-hero-fig { padding-left: 8px; }
-  .nv-hero-fig-val { font-size: 16px; }
   .nv-fit-checklist,
   .nv-funding-notes,
   .nv-conflict-grid,
   .nv-poster-grid,
-  .nv-concern-grid {
+  .nv-concern-grid,
+  .nv-rev-col {
     grid-template-columns: 1fr;
   }
   .nv-funding-bar-track {
@@ -1265,8 +1396,115 @@
     padding: 9px 10px;
     white-space: normal;
   }
-  .nv-conduit-desktop { display: none; }
-  .nv-conduit-mobile { display: flex; }
+  .nv-spend-spotlight img {
+    height: 190px;
+  }
+  .nv-rev-aperture {
+    width: 116px;
+    height: 116px;
+  }
+  .nv-outcome-panel {
+    padding: 15px 14px;
+  }
+  .nv-assets-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nv-enquiry-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+  .nv-modal-backdrop {
+    padding: 14px;
+  }
+  .nv-modal-card {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nv-topbar-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nv-cine-figures {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .nv-hero-fig {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .nv-hero-fig + .nv-hero-fig {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 0;
+    padding-top: 10px;
+  }
+  .nv-hero-fig-lbl { grid-column: 1; grid-row: 1; }
+  .nv-hero-fig-sub { grid-column: 1; grid-row: 2; }
+  .nv-hero-fig-val {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    text-align: right;
+    font-size: 17px;
+  }
+  .nv-hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nv-hero-cta-row .nv-pdp-blue-btn,
+  .nv-hero-cta-row .nv-ghost-dark-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .nv-tk-outputs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .nv-tk-outputs > div + div {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+  }
+  .nv-prod-identity {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nv-ms-rail {
+    grid-template-columns: 1fr;
+  }
+  .nv-evidence-toggle-btn {
+    flex-wrap: wrap;
+  }
+  .nv-z4-cta-row,
+  .nv-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nv-z4-cta-row .nv-pdp-blue-btn,
+  .nv-z4-cta-row .nv-pdp-secondary-btn,
+  .nv-modal-actions .nv-pdp-secondary-btn,
+  .nv-modal-actions .nv-pdp-blue-btn {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .nv-ticket-pills {
+    grid-template-columns: 1fr;
+  }
+  .nv-wt-static-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
